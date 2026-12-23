@@ -1,3 +1,0 @@
-ninja_dyndep_version = 1.0
-build sandbox/CMakeFiles/Demo.dir/demo.cpp.obj: dyndep
-

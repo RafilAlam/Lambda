@@ -1,5 +1,0 @@
-ninja_dyndep_version = 1.0
-build engine/CMakeFiles/Lambda.dir/src/world.cpp.obj: dyndep
-
-build engine/CMakeFiles/Lambda.dir/src/components2D.cpp.obj: dyndep
-
