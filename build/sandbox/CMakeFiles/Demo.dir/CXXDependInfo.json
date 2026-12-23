@@ -1,0 +1,30 @@
+{
+	"bmi-installation" : null,
+	"compiler-frontend-variant" : "GNU",
+	"compiler-id" : "GNU",
+	"compiler-simulate-id" : "",
+	"config" : "",
+	"cxx-modules" : {},
+	"database-info" : null,
+	"dir-cur-bld" : "C:/dev/Lambda/build/sandbox",
+	"dir-cur-src" : "C:/dev/Lambda/sandbox",
+	"dir-top-bld" : "C:/dev/Lambda/build",
+	"dir-top-src" : "C:/dev/Lambda",
+	"exports" : [],
+	"forward-modules-from-target-dirs" : [],
+	"include-dirs" : 
+	[
+		"C:\\dev\\Lambda\\sandbox\\."
+	],
+	"language" : "CXX",
+	"linked-target-dirs" : [],
+	"module-dir" : "C:/dev/Lambda/build/sandbox/CMakeFiles/Demo.dir",
+	"sources" : 
+	{
+		"sandbox/CMakeFiles/Demo.dir/demo.cpp.obj" : 
+		{
+			"language" : "CXX",
+			"source" : "C:/dev/Lambda/sandbox/demo.cpp"
+		}
+	}
+}
