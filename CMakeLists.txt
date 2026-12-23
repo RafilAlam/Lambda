@@ -7,6 +7,5 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(OpenGL REQUIRED)
 
 add_subdirectory(engine)
-add_subdirectory(renderer)
 add_subdirectory(extern)
 add_subdirectory(sandbox)
