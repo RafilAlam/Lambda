@@ -1,0 +1,11 @@
+{
+"rules": [
+{
+"primary-output": "engine/CMakeFiles/Lambda.dir/src/world.cpp.o",
+"requires": [
+]
+}
+],
+"version": 0,
+"revision": 0
+}

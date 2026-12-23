@@ -5,4 +5,4 @@ target_link_options(Demo PRIVATE
     -static-libgcc
     -static-libstdc++
 )
-target_link_libraries(Demo PRIVATE Graphx)
+target_link_libraries(Demo PRIVATE Renderer)

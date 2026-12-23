@@ -3,6 +3,9 @@ C:/dev/Lambda/build/CMakeFiles/rebuild_cache.dir
 C:/dev/Lambda/build/engine/CMakeFiles/Lambda.dir
 C:/dev/Lambda/build/engine/CMakeFiles/edit_cache.dir
 C:/dev/Lambda/build/engine/CMakeFiles/rebuild_cache.dir
+C:/dev/Lambda/build/renderer/CMakeFiles/Renderer.dir
+C:/dev/Lambda/build/renderer/CMakeFiles/edit_cache.dir
+C:/dev/Lambda/build/renderer/CMakeFiles/rebuild_cache.dir
 C:/dev/Lambda/build/extern/CMakeFiles/edit_cache.dir
 C:/dev/Lambda/build/extern/CMakeFiles/rebuild_cache.dir
 C:/dev/Lambda/build/_deps/glfw-build/CMakeFiles/edit_cache.dir

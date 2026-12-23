@@ -14,7 +14,16 @@
 	"forward-modules-from-target-dirs" : [],
 	"include-dirs" : 
 	[
-		"C:\\dev\\Lambda\\sandbox\\."
+		"C:\\dev\\Lambda\\sandbox\\.",
+		"C:\\dev\\Lambda\\renderer\\.",
+		"C:\\dev\\Lambda\\engine\\.",
+		"C:\\dev\\Lambda\\extern\\stb_image\\.",
+		"_deps\\glfw-src\\include",
+		"C:\\dev\\Lambda\\extern\\glad\\.",
+		"_deps\\glm-src",
+		"_deps\\assimp-src\\code\\..\\include",
+		"_deps\\assimp-build\\code\\..\\include",
+		"C:\\dev\\Lambda\\extern\\imgui\\."
 	],
 	"language" : "CXX",
 	"linked-target-dirs" : [],

@@ -1,0 +1,11 @@
+{
+"rules": [
+{
+"primary-output": "sandbox/CMakeFiles/Demo.dir/demo.cpp.o",
+"requires": [
+]
+}
+],
+"version": 0,
+"revision": 0
+}

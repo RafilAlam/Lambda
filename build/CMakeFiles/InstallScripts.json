@@ -3,6 +3,7 @@
 	[
 		"C:/dev/Lambda/build/cmake_install.cmake",
 		"C:/dev/Lambda/build/engine/cmake_install.cmake",
+		"C:/dev/Lambda/build/renderer/cmake_install.cmake",
 		"C:/dev/Lambda/build/extern/cmake_install.cmake",
 		"C:/dev/Lambda/build/_deps/glfw-build/cmake_install.cmake",
 		"C:/dev/Lambda/build/_deps/glfw-build/src/cmake_install.cmake",
