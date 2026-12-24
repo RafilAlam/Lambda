@@ -1,35 +1,36 @@
 #include <renderer.hpp>
 #include <world.hpp>
-
-#define SHADER_DIR "C:/dev/Lambda/shaders/"
-#define TEXTURE_DIR "C:/dev/Lambda/textures/"
-#define MESH_DIR "C:/dev/Lambda/meshes/"
+#include <objects.hpp>
 
 GLFWwindow* window = create_window(800, 800, "Demo");
+ShaderProgram shaderprogram(ASSET_DIR "shaders/base.vertex", ASSET_DIR "shaders/base.fragment");
+Renderer renderer(shaderprogram);
 Scene scene;
 
-lambda::World world;
+World world;
 
 struct Box {
-    Box() {
-        scene.load_model(MESH_DIR "rectangle.obj");
-        scene.load_texture(TEXTURE_DIR "container.jpg");
-        scene.load_program(SHADER_DIR "vertex.shader", SHADER_DIR "fragment.shader");
+    Box(Scene& scene) {
+        std::vector<RenderableObject*> box = scene.load_obj(ASSET_DIR "meshes/rectangle.obj");
+        box[0]->texture = scene.assetmanager.load_texture(ASSET_DIR "textures/container.jpg");
+        transform = &box[0]->transform;
+        rigidbody = &world.rigidbodies.emplace_back(box[0]->transform.position, PhysicalProperties(1.0f, box[0]->transform.scale, 0.6,  0.75));
+        collider = &world.colliders.emplace_back(PhysicsHandle{0}, box[0]->meshes[0].vertexpositions, box[0]->transform.scale);
     }
-    Transform& transform{scene.load_transform(transform)};
-    lambda::RigidBody2D& rigidbody{world.rigidbodies.emplace_back(glm::vec2{transform.position.x, transform.position.y}, lambda::PhysicalProperties(1.0f, {transform.scale.x, transform.scale.y}, 0.6, 0.75))};
-    lambda::Collider2D& collider{world.colliders.emplace_back(lambda::PhysicsHandle{0}, scene.meshes[0].vertexpositions, glm::vec2{transform.scale.x, transform.scale.y})};
+    Transform* transform;
+    RigidBody2D* rigidbody;
+    Collider2D* collider;
 };
 
 int main() {
-    scene.load_camera({});
-    Box box;
+    scene.add_camera({});
+    Box box(scene);
 
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     while (!glfwWindowShouldClose(window)) {
         world.simulate(1.0f/60.0f);
-        box.transform.position = glm::vec3(box.rigidbody.position, 1.0f);
-        box.transform.rotation = glm::angleAxis(box.rigidbody.rotation, glm::vec3(0, 0, 1));
-        render(window, scene);
+        box.transform->position = glm::vec3(box.rigidbody->position, 1.0f);
+        box.transform->rotation = glm::angleAxis(box.rigidbody->rotation, glm::vec3(0, 0, 1));
+        renderer.render(window, scene);
     }
 }
