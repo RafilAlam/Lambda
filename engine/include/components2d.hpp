@@ -20,21 +20,16 @@ namespace lambda {
         float restitution{1.0f};
     };
 
-    struct Mesh {
-        
-    };
-
     struct RigidBody2D {
         friend class World;
 
-        RigidBody2D(size_t id, glm::vec2 position, PhysicalProperties properties);
+        RigidBody2D(glm::vec2 position, PhysicalProperties properties);
         PhysicalProperties properties;
 
         glm::vec2 position{0.0f};
         float rotation{0.0f};
         glm::vec2 linearvelocity{0.0f};
         float angularvelocity{0.0f};
-        PhysicsHandle handle;
 
         void ApplyForce(const glm::vec2& force);
         void ApplyImpulse(const glm::vec2& impulse);
@@ -44,7 +39,7 @@ namespace lambda {
     };
 
     struct Collider2D {
-        Collider2D(size_t id, std::vector<glm::vec3>& vertices, glm::vec2 half_extents);
+        Collider2D(PhysicsHandle id, std::vector<glm::vec3>& vertices, glm::vec2 half_extents);
         void UpdateTransform(glm::vec2 position, float rotation);
         PhysicsHandle handle;
         glm::vec2 half_extents{1.0f};

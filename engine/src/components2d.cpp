@@ -1,9 +1,9 @@
-#include <include/components2d.hpp>
+#include <components2d.hpp>
 
 namespace lambda {
     PhysicalProperties::PhysicalProperties(float mass, glm::vec2 half_extents, float friction, float restitution): mass(mass), inversemass(mass == 0.0f ? 0.0f : 1.0f/mass), inertia(1.0f/3.0f * mass * (std::pow(half_extents.x, 2) + std::pow(half_extents.y, 2))), inverseinertia(inertia == 0.0f ? 0.0f : 1.0f/inertia), friction(friction), restitution(restitution) {}
 
-    RigidBody2D::RigidBody2D(size_t id, glm::vec2 position, PhysicalProperties properties): properties(properties), position(position), handle{id} {}
+    RigidBody2D::RigidBody2D(glm::vec2 position, PhysicalProperties properties): properties(properties), position(position) {}
 
     void RigidBody2D::ApplyForce(const glm::vec2& force) {
         if (properties.mass <= 0)
@@ -30,7 +30,7 @@ namespace lambda {
         angularvelocity += cross2D(impulseposition - position, impulse) * properties.inverseinertia;
     }
 
-    Collider2D::Collider2D(size_t id, std::vector<glm::vec3>& vertices, glm::vec2 half_extents): handle{id}, half_extents(half_extents) {
+    Collider2D::Collider2D(PhysicsHandle id, std::vector<glm::vec3>& vertices, glm::vec2 half_extents): handle(id), half_extents(half_extents) {
         for (auto& position : vertices) {
             localpoints.emplace_back(position);
             points.emplace_back(position);

@@ -1,4 +1,4 @@
-#include <include/world.hpp>
+#include <world.hpp>
 
 namespace lambda {
     ConstraintHandler2D::ConstraintHandler2D(World& world): world(world) {}
@@ -282,7 +282,7 @@ namespace lambda {
         }
     }
 
-    void ConstraintHandler2D::FindCollisions() {
+    void ConstraintHandler2D::find_collisions() {
         manifolds.clear();
         for (size_t i=0; i<world.colliders.size(); ++i) {
             for (size_t j=i+1; j<world.colliders.size(); ++j) {
@@ -317,7 +317,7 @@ namespace lambda {
         }
     }
 
-    void ConstraintHandler2D::SolveCollisions() {
+    void ConstraintHandler2D::solve_collisions() {
         for (int i=0; i<8; ++i) {
             for (auto& manifold : manifolds) {
                 solve_collision(manifold);
@@ -327,14 +327,14 @@ namespace lambda {
 
     World::World(): constrainthandler(*this) {}
 
-    void World::integratevelocity(RigidBody2D& rigidbody, float dt) {
+    void World::integrate_velocity(RigidBody2D& rigidbody, float dt) {
         if (rigidbody.properties.mass <= 0)
             return;
 
         rigidbody.linearvelocity += rigidbody.m_forceaccumulator * rigidbody.properties.inversemass * dt;
         rigidbody.m_forceaccumulator = glm::vec2(0.0f);
     }
-    void World::integratetransform(RigidBody2D& rigidbody, float dt) {
+    void World::integrate_transform(RigidBody2D& rigidbody, float dt) {
         if (rigidbody.properties.mass <= 0)
             return;
 
@@ -342,18 +342,18 @@ namespace lambda {
         rigidbody.rotation += rigidbody.angularvelocity * dt;
     }
 
-    void World::Simulate(float dt) {
+    void World::simulate(float dt) {
         for (auto& rigidbody : rigidbodies) {
             if (rigidbody.properties.mass <= 0)
                 continue;
 
-            integratevelocity(rigidbody, dt);
+            integrate_velocity(rigidbody, dt);
             rigidbody.linearvelocity -= glm::vec2{0.0f, settings.gravity} * dt;
         }
-        constrainthandler.FindCollisions();
-        constrainthandler.SolveCollisions();
+        constrainthandler.find_collisions();
+        constrainthandler.solve_collisions();
         for (auto& rigidbody : rigidbodies) {
-            integratetransform(rigidbody, dt);
+            integrate_transform(rigidbody, dt);
         }
     }
 }

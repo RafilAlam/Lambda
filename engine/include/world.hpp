@@ -1,6 +1,6 @@
 #pragma once
 
-#include <include/components2d.hpp>
+#include <components2d.hpp>
 #include <iostream>
 #include <vector>
 
@@ -33,8 +33,8 @@ namespace lambda {
         void solve_collision(CollisionManifold& manifold);
     public:
         ConstraintHandler2D(World& world);
-        void FindCollisions();
-        void SolveCollisions();
+        void find_collisions();
+        void solve_collisions();
     };
 
     struct WorldSettings {
@@ -42,14 +42,14 @@ namespace lambda {
     };
 
     class World {
-        void integratevelocity(RigidBody2D& rigidbody, float dt);
-        void integratetransform(RigidBody2D& rigidbody, float dt);
+        void integrate_velocity(RigidBody2D& rigidbody, float dt);
+        void integrate_transform(RigidBody2D& rigidbody, float dt);
     public:
         World();
         WorldSettings settings;
         std::vector<RigidBody2D> rigidbodies;
         std::vector<Collider2D> colliders;
         ConstraintHandler2D constrainthandler;
-        void Simulate(float dt);
+        void simulate(float dt);
     };
 }

@@ -14,4 +14,4 @@ target_link_options(PhysicsDemo PRIVATE
     -static-libgcc
     -static-libstdc++
 )
-target_link_libraries(PhysicsDemo PRIVATE Iris)
+target_link_libraries(PhysicsDemo PRIVATE Iris Lambda)
