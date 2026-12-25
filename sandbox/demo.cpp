@@ -8,16 +8,19 @@ Renderer renderer(shaderprogram);
 Scene scene;
 
 PhysicsSimulation physics;
+float updaterate = 1.0f/120.0f;
 
-// TODO: staticbox rigidbody does not update, reformat physics engine, make a tower toppling game
 int main() {
     scene.add_camera({});
     Box box(scene, physics.world);
+    Ground ground(scene, physics.world);
+    ground.body.transform->position = {0, -4};
 
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     while (!glfwWindowShouldClose(window)) {
-        physics.simulate(1.0f/60.0f);
+        physics.simulate(updaterate);
         box.UpdateTransform();
+        ground.UpdateTransform();
         renderer.render(window, scene);
     }
 }

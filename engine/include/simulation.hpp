@@ -29,6 +29,7 @@ struct WorldSettings {
 };
 
 struct World {
+    World();
     WorldSettings settings;
     sparseset<PhysicalProperties> properties;
     sparseset<Transform2D> transforms;
@@ -36,6 +37,7 @@ struct World {
     sparseset<Collider2D> colliders;
     
     RigidBody2D create_rigidbody(std::vector<glm::vec3> mesh, glm::vec2 half_extents, float mass, float friction, float restitution);
+    StaticBody2D create_staticbody(std::vector<glm::vec3> mesh, glm::vec2 half_extents, float friction, float restitution);
 
     void ApplyImpulse(PhysicsID id, const glm::vec2& impulse);
     void ApplyImpulseAtPosition(PhysicsID id, const glm::vec2& impulseposition, const glm::vec2& impulse);

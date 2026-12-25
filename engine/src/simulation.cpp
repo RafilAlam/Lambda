@@ -1,5 +1,12 @@
 #include <simulation.hpp>
 
+World::World() {
+    properties.reserve(1000);
+    transforms.reserve(1000);
+    velocities.reserve(1000);
+    colliders.reserve(1000);
+}
+
 RigidBody2D World::create_rigidbody(std::vector<glm::vec3> mesh, glm::vec2 half_extents, float mass, float friction, float restitution) {
     RigidBody2D body;
     PhysicsID id = properties.dense.size();
@@ -11,11 +18,26 @@ RigidBody2D World::create_rigidbody(std::vector<glm::vec3> mesh, glm::vec2 half_
     return body;
 }
 
+StaticBody2D World::create_staticbody(std::vector<glm::vec3> mesh, glm::vec2 half_extents, float friction, float restitution) {
+    StaticBody2D body;
+    PhysicsID id = properties.dense.size();
+    body.properties = &properties.emplace_back(id, id, half_extents, 0.0f, friction, restitution);
+    body.transform = &transforms.emplace_back(id, id);
+    velocities.emplace_back(id, id);
+    colliders.emplace_back(id, id, mesh, half_extents);
+
+    return body;
+}
+
 void World::ApplyImpulse(PhysicsID id, const glm::vec2& impulse) {
+    if (properties[id].mass == 0)
+        return;
     velocities[id].linear += impulse * properties[id].inversemass;
 }
 
 void World::ApplyImpulseAtPosition(PhysicsID id, const glm::vec2& impulseposition, const glm::vec2& impulse) {
+    if (properties[id].mass == 0)
+        return;
     auto cross2D = [](const glm::vec2& a,  const glm::vec2& b) {
         return (a.x * b.y) - (a.y * b.x);
     };
@@ -305,9 +327,11 @@ void PhysicsSimulation::find_collisions() {
     manifolds.clear();
     for (size_t i=0; i<world.colliders.dense.size(); ++i) {
         for (size_t j=i+1; j<world.colliders.dense.size(); ++j) {
-            if (!test_aabb(world.colliders[i], world.colliders[j])) // Broad-Phase Testing
+            PhysicsID A = world.colliders.dense[i].id;
+            PhysicsID B = world.colliders.dense[j].id;
+            if (!test_aabb(world.colliders[A], world.colliders[B])) // Broad-Phase Testing
                 continue;
-            CollisionManifold manifold = test_sat(world.transforms[i], world.colliders[i], world.transforms[j], world.colliders[j]); // Narrow-Phase Testing
+            CollisionManifold manifold = test_sat(world.transforms[A], world.colliders[A], world.transforms[B], world.colliders[B]); // Narrow-Phase Testing
             if (manifold.colliding) {
                 manifolds.push_back(manifold);
             }
@@ -330,7 +354,7 @@ void PhysicsSimulation::find_collisions() {
                     point.velocityBias = (vrel < -0.5f) ? (-e * vrel) : 0.0f;
                 }
 
-                manifolds.emplace_back(std::move(manifold));
+                manifolds.push_back(manifold);
             }
     }
 }
@@ -350,6 +374,8 @@ void PhysicsSimulation::integrate_transform(Transform2D& transform, Velocity2D& 
 
 void PhysicsSimulation::simulate(float dt) {
     for (auto& velocity : world.velocities.dense) {
+        if (world.properties[velocity.id].mass == 0)
+            continue;
         velocity.linear -= glm::vec2{0.0f, world.settings.gravity} * dt; // Gravity
     }
     find_collisions();

@@ -51,3 +51,8 @@ struct RigidBody2D {
 private:
     glm::vec2 force_accumulator{0.0f};
 };
+
+struct StaticBody2D {
+    PhysicalProperties* properties;
+    Transform2D* transform;
+};

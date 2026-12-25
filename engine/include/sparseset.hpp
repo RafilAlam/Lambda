@@ -13,6 +13,11 @@ public:
     std::vector<uint32_t> sparse;
     std::vector<T> dense;
 
+    void reserve(uint32_t elements) {
+        sparse.reserve(elements);
+        dense.reserve(elements);
+    }
+
     bool contains(uint32_t id) {
         return id < sparse.size() && sparse[id] != -1;
     }
